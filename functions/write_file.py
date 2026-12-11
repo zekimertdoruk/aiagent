@@ -1,5 +1,27 @@
 import os
 
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": f"Write content in a specific file at a path relative to the working directory",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File to write to,path relative to the working directory",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Content to write in file",
+                },
+            },
+        },
+        "required": ["file_path","content"],
+    },
+}
+
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:
         working_dir_abs = os.path.abspath(working_directory)
@@ -13,13 +35,13 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
             return f'Error: Cannot write to "{file_path}" as it is a directory'
         try:
             os.makedirs(os.path.dirname(target_file),exist_ok=True)
-        except:
-            return f'Error: Failed to make the directories for {file_path}'
+        except Exception as e:
+            return f'Error: {e}'
         try:
             with open(target_file, "w") as f:
                 f.write(content)
                 return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
-        except:
-            return f'Error: Failed to write to {file_path}'
-    except Exception:
-        return f'Error: Failed to parse {file_path}'
+        except Exception as e:
+            return f'Error: {e}'
+    except Exception as e:
+        return f'Error: {e}'

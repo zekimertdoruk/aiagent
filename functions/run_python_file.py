@@ -2,6 +2,32 @@ import os
 import subprocess
 #The Fire Rises...
 
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Execute a python script at a path relative to the working directory, returning stdout and stderr",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Python file to run,path relative to the working directory",
+                },
+                "args": {
+                    "type": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "description": "Arguments to run the file with, defaults to no arguments",
+                },
+            },
+        },
+        "required": ["file_path"],
+    },
+}
 def run_python_file(
     working_directory: str, file_path: str, args: list[str] | None = None
 ) -> str:
@@ -31,7 +57,7 @@ def run_python_file(
                 outputstring.append(f"STDOUT: {completedprocess.stdout}")
                 outputstring.append(f"STDERR: {completedprocess.stderr}")
             return "\n".join(outputstring)
-        except:
-            return f"Error: executing Python file: {file_path}"
-    except:
-        return f'Error: Failed to parse {file_path}'
+        except Exception as e:
+            return f'Error: {e}'
+    except Exception as e:
+        return f'Error: {e}'
